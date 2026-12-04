@@ -21,7 +21,7 @@ When an item is moved, only **its own** position changes, the surrounding items 
 
 To have a full detailed explanation you can go to the [documentation site](https://nona9614.github.io/staquia/#view=get-started&lang=csharp) (how positions work, using them in a database, error handling), and every type and member is in the [API reference](https://nona9614.github.io/staquia-csharp/api/Nona.Staquia.html).
 
-This package is the .NET version of the [staquia](https://github.com/Nona9614/staquia-js) JavaScript library (0.8.0), the [Rust crate](https://github.com/Nona9614/staquia-rust) (0.3.1) and the [Python package](https://github.com/Nona9614/staquia-python) (0.1.1). For the same system and operations all of them create **the same positions**, so an ASP.NET server can read and write the positions stored by a JavaScript app. The tests of the repository replay more than 50,000 operations recorded with the JavaScript library and assert the same strings.
+This package is the .NET version of the [staquia](https://github.com/Nona9614/staquia-js) JavaScript library (0.8.0), the [Rust crate](https://github.com/Nona9614/staquia-rust) (0.4.0) and the [Python package](https://github.com/Nona9614/staquia-python) (0.1.1). For the same system and operations all of them create **the same positions**, so an ASP.NET server can read and write the positions stored by a JavaScript app. The tests of the repository replay more than 50,000 operations recorded with the JavaScript library and assert the same strings.
 
 - [Install](#install)
 - [Quick start](#quick-start)

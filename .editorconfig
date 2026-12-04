@@ -23,3 +23,5 @@ csharp_prefer_braces = when_multiline:warning
 dotnet_sort_system_directives_first = true
 # Test names read as sentences (Version_Is_The_Package_Version)
 dotnet_diagnostic.CA1707.severity = none
+# The whole public API lives in one namespace (Nona9614.Staquia), folders only group the files
+dotnet_diagnostic.IDE0130.severity = none

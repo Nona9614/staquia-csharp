@@ -6,4 +6,12 @@ Select a version below to view the changelog history:
 
 ## Unreleased
 
-- The project: a .NET library for `netstandard2.0` and `net10.0`, with zero dependencies, tested on .NET 10 and on .NET Framework 4.8.
+The first version: the same positions as the JavaScript library 0.8.0, the Rust crate 0.3.1 and the Python package 0.1.1.
+
+- **Systems:** `Staquia.Create(zero, first, last, ln, lz, threshold, noise)` and `FromCharacters(characters, ...)` (a `CreateException`, an `ArgumentException`, for an invalid configuration, with the same rules and messages as the other languages), `TryCreate` and `TryFromCharacters` that return the `CreateError` instead, and the presets `Default`, `Alphabet`, `Ascii`, `UrlSafe` and `Base36` with named overrides. A system is immutable and safe to share between threads.
+- **Positions:** `Start`, `Next`, `Previous`, `Core`, `Forge` and `FromDigits` return a `Result<Position, PositionError>`; `Position` is an immutable value that compares and hashes like its string. `Spread`, `StackRoom`, `HasOverflow`, `IsThresholdReached`, `IsCollisionRisk` and `Owns`.
+- **Results and errors:** `Result<T, TError>` is a struct with `TryGetValue`, `Match`, `Expect` and `Unwrap` (a last resort); the errors are records (`SystemOverflowError`, `ThresholdReachedError`, `CollisionRiskError`, `SystemMismatchError`, `InvalidCharacterError`, `LexicalError`, `CreateError`) that match in `switch` patterns. A move to C# unions is planned once they are standard (likely .NET 12).
+- **Lists:** `LexicalList<TId, TItem>` for values that implement `IPositioned<TId>` or with the functions that read them: `AddLast`, `AddFirst`, `Move`, `MoveAfter`, `MoveBefore`, `Remove`, `Load` (trusted or `untrusted`), `Sort` (stable), `Rebalance` and `Repair`, with items linked like `LinkedListNode`.
+- **Noise:** `Noise.Off`, `Low` and `High`, SplitMix64 per thread seeded from `RandomNumberGenerator`, `Staquia.NoiseSeed(seed)` for tests, and `Deterministic()` / `Noisy()`.
+- **Package:** `netstandard2.0` and `net10.0`, zero dependencies, nullable annotations, XML docs, SourceLink and deterministic builds; tested on .NET 10 and on .NET Framework 4.8. The API reference is built with DocFX.
+- **Tests:** the JavaScript specs ported with the same names, every README example compiled and run, and the cross-language fixtures replayed: 33,229 positions, 12,712 list operations and 7,334 seeded noisy operations, identical to JavaScript.

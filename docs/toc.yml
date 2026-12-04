@@ -1,0 +1,6 @@
+- name: API reference
+  href: api/
+- name: Guides
+  href: https://nona9614.github.io/staquia/#view=get-started&lang=csharp
+- name: Source
+  href: https://github.com/Nona9614/staquia-csharp

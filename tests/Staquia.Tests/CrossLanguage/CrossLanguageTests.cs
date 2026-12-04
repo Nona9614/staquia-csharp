@@ -1,6 +1,6 @@
-using static Nona9614.Staquia.Tests.CrossLanguage.Replay;
+using static Nona.Staquia.Tests.CrossLanguage.Replay;
 
-namespace Nona9614.Staquia.Tests.CrossLanguage;
+namespace Nona.Staquia.Tests.CrossLanguage;
 
 /// <summary>Replays the operations recorded with the JavaScript library: C# must create the same strings (or the same
 /// errors), like the Rust and Python libraries.</summary>

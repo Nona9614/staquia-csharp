@@ -1,6 +1,6 @@
-using static Nona9614.Staquia.Tests.Support.Alphabet;
+using static Nona.Staquia.Tests.Support.Alphabet;
 
-namespace Nona9614.Staquia.Tests.Unit;
+namespace Nona.Staquia.Tests.Unit;
 
 /// <summary>The port of the JavaScript <c>number/compare.test.ts</c> and <c>number/shape.test.ts</c>.</summary>
 public sealed class NumberTests

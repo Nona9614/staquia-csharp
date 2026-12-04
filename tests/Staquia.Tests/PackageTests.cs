@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia.Tests;
+namespace Nona.Staquia.Tests;
 
 /// <summary>The package itself: its version and the limits shared with the other languages.</summary>
 public sealed class PackageTests
@@ -7,7 +7,7 @@ public sealed class PackageTests
     public void Version_Is_The_Package_Version()
     {
         var version = typeof(Constants).Assembly.GetName().Version;
-        Assert.Equal(new System.Version(0, 1, 0, 0), version);
+        Assert.Equal(new System.Version(0, 2, 0, 0), version);
     }
 
     [Fact]

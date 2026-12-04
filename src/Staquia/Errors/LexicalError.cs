@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>Why a <c>LexicalList</c> operation failed, the <see cref="LexicalError.Kind" /> of a
 /// <see cref="LexicalError" />.</summary>

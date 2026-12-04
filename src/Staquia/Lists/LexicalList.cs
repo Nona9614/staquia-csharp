@@ -1,6 +1,6 @@
 using System.Collections;
 
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// A list that keeps the order of your values and their positions in sync, as a doubly linked list of items found by

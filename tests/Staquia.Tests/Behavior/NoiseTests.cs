@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia.Tests.Behavior;
+namespace Nona.Staquia.Tests.Behavior;
 
 /// <summary>The noisy positions of a system: levels, seeds and switching the noise. The port of the JavaScript
 /// <c>noise.spec.ts</c> through the Rust and Python tests.</summary>

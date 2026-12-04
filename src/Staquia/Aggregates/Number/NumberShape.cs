@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The functions that change the length of a number, mounted on <see cref="Digits" /> as extensions.</summary>
 internal static class NumberShape

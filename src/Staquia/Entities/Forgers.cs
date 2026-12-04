@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>How a system creates its new positions: with or without noise. The only interface of the library,
 /// like the Rust <c>Forger</c> trait.</summary>

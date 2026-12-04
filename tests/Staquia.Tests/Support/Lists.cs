@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia.Tests.Support;
+namespace Nona.Staquia.Tests.Support;
 
 /// <summary>A row of the list tests.</summary>
 public sealed class Value(int id, string position = "") : IPositioned<int>

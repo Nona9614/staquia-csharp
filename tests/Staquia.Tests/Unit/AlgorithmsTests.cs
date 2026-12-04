@@ -1,6 +1,6 @@
-using static Nona9614.Staquia.Tests.Support.Alphabet;
+using static Nona.Staquia.Tests.Support.Alphabet;
 
-namespace Nona9614.Staquia.Tests.Unit;
+namespace Nona.Staquia.Tests.Unit;
 
 /// <summary>The port of the JavaScript algorithm tests (28), with the names of the Rust tests.</summary>
 public sealed class AlgorithmsTests

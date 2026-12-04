@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// How many random digits end every new position, so two clients moving an item into the same gap at the same time

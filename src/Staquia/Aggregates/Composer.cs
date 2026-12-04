@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The conversions between positions and the numbers of the algorithms.</summary>
 internal static class Composer

@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// Any error of the library, returned inside a <see cref="Result{T, TError}" /> (never thrown): match the records that

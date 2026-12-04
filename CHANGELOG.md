@@ -2,10 +2,12 @@
 
 Select a version below to view the changelog history:
 
-- [Unreleased](#unreleased)
-- [Staquia 0.1.0](#v010) **Current**
+- [Staquia 0.2.0](#v020) **Current**
+- [Staquia 0.1.0](#v010)
 
-## Unreleased
+## V0.2.0
+
+**Breaking:** the namespace is now `Nona.Staquia` (it was `Nona9614.Staquia`). Replace `using Nona9614.Staquia;` with `using Nona.Staquia;`; nothing else changes, the package is still `Staquia` and the positions are the same.
 
 - The package has the Staquia icon, and the README and the API reference show it.
 

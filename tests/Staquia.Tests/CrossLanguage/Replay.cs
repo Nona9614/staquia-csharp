@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia.Tests.CrossLanguage;
+namespace Nona.Staquia.Tests.CrossLanguage;
 
 /// <summary>A row of the list replays.</summary>
 public sealed class TaskRow(int id, string position = "") : IPositioned<int>

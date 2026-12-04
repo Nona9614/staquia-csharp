@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The direction asked to <c>Next</c> or <c>Previous</c>, in a <see cref="SystemOverflowError" />.</summary>
 public enum Direction

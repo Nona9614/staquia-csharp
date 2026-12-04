@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// Any error of the position functions (<c>Start</c>, <c>Next</c>, <c>Previous</c>, <c>Core</c>, <c>Forge</c>):
@@ -41,7 +41,7 @@ public sealed record SystemOverflowError(Position Position, int Length, int Limi
     public override string Message => Direction switch
     {
         null => $"The position \"{Position}{(Length > Position!.Length ? "..." : "")}\" caused an overflow as its length '{Length}' is bigger than the allowed system length '{Limit}'.",
-        Nona9614.Staquia.Direction.Next => $"The position \"{Position}\" has no next value as its 'n' section is already the last value of the system.",
+        Nona.Staquia.Direction.Next => $"The position \"{Position}\" has no next value as its 'n' section is already the last value of the system.",
         _ => $"The position \"{Position}\" has no previous value as its 'n' section is already the first value of the system.",
     };
 }

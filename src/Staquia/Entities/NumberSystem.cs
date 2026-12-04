@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The characters, lengths and noise of a system, with the lengths derived from them. Built only by
 /// <see cref="TryCreate" />, which checks the configuration, so every system that exists is valid. Immutable: it keeps

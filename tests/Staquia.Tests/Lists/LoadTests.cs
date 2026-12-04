@@ -1,8 +1,8 @@
-using static Nona9614.Staquia.Tests.Support.Lists;
-using Named = Nona9614.Staquia.Tests.Support.Named;
-using Value = Nona9614.Staquia.Tests.Support.Value;
+using static Nona.Staquia.Tests.Support.Lists;
+using Named = Nona.Staquia.Tests.Support.Named;
+using Value = Nona.Staquia.Tests.Support.Value;
 
-namespace Nona9614.Staquia.Tests.Lists;
+namespace Nona.Staquia.Tests.Lists;
 
 /// <summary>Loading rows: the port of the JavaScript <c>set</c> specs, with <c>setUntrusted</c> as
 /// <c>Load(rows, untrusted: true)</c>.</summary>

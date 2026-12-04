@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The characters of a system and their digits, mounted on <see cref="Signature" /> as extensions.</summary>
 internal static class Lexicon

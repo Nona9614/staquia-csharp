@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// Thrown only when you ask for it: by <see cref="Result{T, TError}.Expect" /> and

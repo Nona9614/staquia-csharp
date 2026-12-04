@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The limits shared by every system, the same in JavaScript, Rust and Python.</summary>
 internal static class Constants

@@ -4,7 +4,7 @@
 
 [![NuGet](https://img.shields.io/nuget/v/Staquia.svg)](https://www.nuget.org/packages/Staquia)
 [![CI](https://github.com/Nona9614/staquia-csharp/actions/workflows/ci.yml/badge.svg)](https://github.com/Nona9614/staquia-csharp/actions/workflows/ci.yml)
-[![API](https://img.shields.io/badge/API-reference-blue.svg)](https://nona9614.github.io/staquia-csharp/api/Nona9614.Staquia.html)
+[![API](https://img.shields.io/badge/API-reference-blue.svg)](https://nona9614.github.io/staquia-csharp/api/Nona.Staquia.html)
 ![targets](https://img.shields.io/badge/.NET-netstandard2.0%20%7C%20net10.0-blue.svg)
 ![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](#license)
@@ -19,7 +19,7 @@ Staquia is a configurable, zero dependency, lexicographic **position** algorithm
 
 When an item is moved, only **its own** position changes, the surrounding items never need to be updated. This makes it ideal for lists and tables stored in a database, where reordering one row should mean writing one row.
 
-To have a full detailed explanation you can go to the [documentation site](https://nona9614.github.io/staquia/#view=get-started&lang=csharp) (how positions work, using them in a database, error handling), and every type and member is in the [API reference](https://nona9614.github.io/staquia-csharp/api/Nona9614.Staquia.html).
+To have a full detailed explanation you can go to the [documentation site](https://nona9614.github.io/staquia/#view=get-started&lang=csharp) (how positions work, using them in a database, error handling), and every type and member is in the [API reference](https://nona9614.github.io/staquia-csharp/api/Nona.Staquia.html).
 
 This package is the .NET version of the [staquia](https://github.com/Nona9614/staquia-js) JavaScript library (0.8.0), the [Rust crate](https://github.com/Nona9614/staquia-rust) (0.3.1) and the [Python package](https://github.com/Nona9614/staquia-python) (0.1.1). For the same system and operations all of them create **the same positions**, so an ASP.NET server can read and write the positions stored by a JavaScript app. The tests of the repository replay more than 50,000 operations recorded with the JavaScript library and assert the same strings.
 
@@ -45,7 +45,7 @@ dotnet add package Staquia
 Any class with an `Id` and a `Position` string works: implement `IPositioned<TId>`, or pass the functions that read them (for an EF Core entity you don't want to change, see [Lexical list](#lexical-list)).
 
 ```csharp
-using Nona9614.Staquia;
+using Nona.Staquia;
 
 var tasks = new LexicalList<int, TaskRow>(Staquia.Alphabet());
 

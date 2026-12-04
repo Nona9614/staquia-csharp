@@ -1,6 +1,6 @@
-using static Nona9614.Staquia.Tests.Support.Systems;
+using static Nona.Staquia.Tests.Support.Systems;
 
-namespace Nona9614.Staquia.Tests.Systems;
+namespace Nona.Staquia.Tests.Systems;
 
 /// <summary>Forging and comparing positions: the port of the JavaScript <c>integration-tests/staquia</c> forge
 /// specs.</summary>

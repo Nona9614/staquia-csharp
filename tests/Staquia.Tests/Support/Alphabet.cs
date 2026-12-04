@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia.Tests.Support;
+namespace Nona.Staquia.Tests.Support;
 
 /// <summary>Numbers written with the alphabet: <c>!</c> is <c>0</c>, <c>a</c> is <c>1</c> and <c>z</c> is <c>26</c>
 /// (a base 27 system). The C# version of the JavaScript <c>AlphabeticalDigits</c> mock and the Rust and Python test

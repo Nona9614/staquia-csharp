@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia.Tests.Support;
+namespace Nona.Staquia.Tests.Support;
 
 /// <summary>Helpers of the <c>Staquia</c> tests: the system of the JavaScript specs and the order assertions. Tests
 /// unwrap results freely: a failure there is a failed test.</summary>

@@ -1,8 +1,8 @@
-using static Nona9614.Staquia.Tests.Support.Lists;
-using Mulberry32 = Nona9614.Staquia.Tests.Support.Mulberry32;
-using Value = Nona9614.Staquia.Tests.Support.Value;
+using static Nona.Staquia.Tests.Support.Lists;
+using Mulberry32 = Nona.Staquia.Tests.Support.Mulberry32;
+using Value = Nona.Staquia.Tests.Support.Value;
 
-namespace Nona9614.Staquia.Tests.Lists;
+namespace Nona.Staquia.Tests.Lists;
 
 /// <summary>The ends, the ids, random operations and edge cases: the port of the JavaScript list specs.</summary>
 public sealed class IntegrityTests

@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The random digits of each <see cref="Noise" /> level.</summary>
 internal static class NoiseLevels

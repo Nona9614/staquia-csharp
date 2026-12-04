@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia.Tests.Docs;
+namespace Nona.Staquia.Tests.Docs;
 
 /// <summary>A row of the README examples.</summary>
 public sealed class TaskRow : IPositioned<int>

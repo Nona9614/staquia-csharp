@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>Spacing many positions at once: the room check of <c>Sort</c> and <c>Rebalance</c>, and the spread of
 /// <c>Repair</c>.</summary>

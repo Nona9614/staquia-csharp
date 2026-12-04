@@ -1,6 +1,6 @@
-using static Nona9614.Staquia.Tests.Support.Systems;
+using static Nona.Staquia.Tests.Support.Systems;
 
-namespace Nona9614.Staquia.Tests.Systems;
+namespace Nona.Staquia.Tests.Systems;
 
 /// <summary><c>Next</c>, <c>Previous</c> and the edges of <c>N</c>: the port of the JavaScript stacking specs.</summary>
 public sealed class StackingTests

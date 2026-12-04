@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// A number of any base, stored by the index of each digit: the index <c>0</c> is the least significant digit and

@@ -1,6 +1,6 @@
-using static Nona9614.Staquia.Tests.Support.Systems;
+using static Nona.Staquia.Tests.Support.Systems;
 
-namespace Nona9614.Staquia.Tests.Systems;
+namespace Nona.Staquia.Tests.Systems;
 
 /// <summary>Other systems and the overflow and threshold checks: the port of the JavaScript system specs.</summary>
 public sealed class SystemsTests

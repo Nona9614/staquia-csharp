@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The order of two positions, used by the comparison operators and the hash of <see cref="Position" />.</summary>
 internal static class Ordinal

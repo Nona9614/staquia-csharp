@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The random digits at the end of the new positions of a system with noise, used by its noisy forger. The
 /// random digits only ever go into <c>Z</c>, after the digits of the deterministic position.</summary>

@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// A value of a <see cref="LexicalList{TId, TItem}" /> with its position and its neighbors, like a

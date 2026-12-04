@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia.Tests.Behavior;
+namespace Nona.Staquia.Tests.Behavior;
 
 /// <summary>The results, the configuration errors and their messages: the same rules and messages as JavaScript,
 /// Rust and Python.</summary>

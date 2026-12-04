@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>Why a configuration was rejected, the <see cref="CreateError.Kind" /> of a <see cref="CreateError" />.</summary>
 public enum CreateErrorKind

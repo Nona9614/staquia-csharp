@@ -1,6 +1,6 @@
 using System.Security.Cryptography;
 
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// The random source of the noise: SplitMix64, the same generator as JavaScript, Rust and Python. Every thread has its

@@ -1,6 +1,6 @@
 using System.Diagnostics.CodeAnalysis;
 
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// The outcome of an operation that can fail: an Ok with a <see cref="Value" />, or an Err with an

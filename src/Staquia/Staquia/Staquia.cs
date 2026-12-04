@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// A number system: the digits of its positions and their lengths. It creates and checks positions.

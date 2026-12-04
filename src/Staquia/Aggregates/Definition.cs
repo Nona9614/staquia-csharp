@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The checks of a system configuration, run once when a system is created: the same rules, order and
 /// messages as JavaScript, Rust and Python.</summary>

@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>How <see cref="Algorithms.CompactNumbers" /> aligns two numbers of different lengths.</summary>
 internal enum HalfMode

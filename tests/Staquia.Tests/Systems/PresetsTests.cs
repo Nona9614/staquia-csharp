@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia.Tests.Systems;
+namespace Nona.Staquia.Tests.Systems;
 
 /// <summary>The presets, the noise defaults and the room check.</summary>
 public sealed class PresetsTests

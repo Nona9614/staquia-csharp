@@ -8,7 +8,7 @@
     <TargetFrameworks>net10.0;net48</TargetFrameworks>
     <OutputType>Exe</OutputType>
     <IsPackable>false</IsPackable>
-    <RootNamespace>Nona9614.Staquia.Tests</RootNamespace>
+    <RootNamespace>Nona.Staquia.Tests</RootNamespace>
   </PropertyGroup>
 
   <!-- Windows gives a .NET Framework test executable this runtime implicitly: setting it on every OS keeps one lock file -->

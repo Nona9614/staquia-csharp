@@ -1,6 +1,6 @@
-using static Nona9614.Staquia.Tests.Support.Lists;
+using static Nona.Staquia.Tests.Support.Lists;
 
-namespace Nona9614.Staquia.Tests.Lists;
+namespace Nona.Staquia.Tests.Lists;
 
 /// <summary>Moving items: the port of the JavaScript list specs, with <c>Move</c>, <c>MoveAfter</c> and
 /// <c>MoveBefore</c> for the neighbors.</summary>

@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The arithmetic of the positions, one function per file, the same as the JavaScript, Rust and Python
 /// algorithms: the positions must be identical in every language.</summary>

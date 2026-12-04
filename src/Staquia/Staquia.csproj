@@ -4,14 +4,14 @@
     <!-- netstandard2.0 also covers .NET Framework 4.6.1+ apps; net10.0 is the build for modern .NET -->
     <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
     <AssemblyName>Staquia</AssemblyName>
-    <RootNamespace>Nona9614.Staquia</RootNamespace>
+    <RootNamespace>Nona.Staquia</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
   </PropertyGroup>
 
   <!-- The NuGet package -->
   <PropertyGroup>
     <PackageId>Staquia</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.2.0</Version>
     <Authors>Nona9614</Authors>
     <Description>Short lexicographic positions for ordered lists: moving an item writes one row. Zero dependencies, and the same positions as the JavaScript, Rust and Python libraries.</Description>
     <PackageTags>lexicographic;ordering;sort;position;fractional-indexing;lexorank;drag-and-drop;list</PackageTags>

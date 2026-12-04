@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// A position: <c>N</c> (a fixed number of digits) followed by <c>Z</c> (one digit or more), the string an item

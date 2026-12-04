@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>
 /// An object a <see cref="LexicalList{TId, TItem}" /> can store: it has an <see cref="Id" /> and a

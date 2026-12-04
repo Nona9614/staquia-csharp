@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The positions of many values at once: the order of untrusted rows, filling the missing positions, or
 /// spacing every one again. Always deterministic.</summary>

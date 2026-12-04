@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The meaning of the digits of a system: its characters and the fixed length of <c>N</c>. Systems with the
 /// same signature create compatible positions.</summary>

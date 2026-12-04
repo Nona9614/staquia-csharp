@@ -1,4 +1,4 @@
-namespace Nona9614.Staquia;
+namespace Nona.Staquia;
 
 /// <summary>The functions that create positions: the ones of the deterministic forger, also used by the noisy one
 /// before it adds the random digits.</summary>

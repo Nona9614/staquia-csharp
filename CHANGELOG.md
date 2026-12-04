@@ -2,18 +2,15 @@
 
 Select a version below to view the changelog history:
 
-- [Unreleased](#unreleased)
 - [Staquia 0.2.0](#v020) **Current**
 - [Staquia 0.1.0](#v010)
 
-## Unreleased
+## V0.2.0
+
+**Breaking:** the namespace is now `Nona.Staquia` (it was `Nona9614.Staquia`). Replace `using Nona9614.Staquia;` with `using Nona.Staquia;`; the package is still `Staquia` and the positions are the same.
 
 - **Interfaces, like the JavaScript library:** `Staquia` implements `IForger`, `ISpacer`, `IOverflowVerifier` and `IConfigurableNoise<Staquia>`, and `LexicalList<TId, TItem>` implements `IListReader`, `IListEditor` and `IListSpacer`, so code can depend on them and swap the implementation. Nothing changes for code that uses the classes.
 - Inside, the system is given to the forgers and the modules through interfaces (`IComplexSystem` with `INumberSystem` and `IAlgorithms`, `IDigits` for the numbers) instead of the classes, and the lists create their positions through `IForger` and `ISpacer`. The positions are the same.
-
-## V0.2.0
-
-**Breaking:** the namespace is now `Nona.Staquia` (it was `Nona9614.Staquia`). Replace `using Nona9614.Staquia;` with `using Nona.Staquia;`; nothing else changes, the package is still `Staquia` and the positions are the same.
 
 - The package has the Staquia icon, and the README and the API reference show it.
 

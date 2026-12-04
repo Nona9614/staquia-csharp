@@ -11,7 +11,6 @@ Select a version below to view the changelog history:
 
 - **Interfaces, like the JavaScript library:** `Staquia` implements `IForger`, `ISpacer`, `IOverflowVerifier` and `IConfigurableNoise<Staquia>`, and `LexicalList<TId, TItem>` implements `IListReader`, `IListEditor` and `IListSpacer`, so code can depend on them and swap the implementation. Nothing changes for code that uses the classes.
 - Inside, the system is given to the forgers and the modules through interfaces (`IComplexSystem` with `INumberSystem` and `IAlgorithms`, `IDigits` for the numbers) instead of the classes, and the lists create their positions through `IForger` and `ISpacer`. The positions are the same.
-
 - The package has the Staquia icon, and the README and the API reference show it.
 
 ## V0.1.0

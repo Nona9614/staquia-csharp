@@ -3,7 +3,7 @@ namespace Nona.Staquia;
 internal static partial class Algorithms
 {
     /// <summary><c>value - 1</c>; <paramref name="trim" /> removes the leading zeroes first.</summary>
-    internal static Digits Before(int numberBase, Digits value, bool trim)
+    internal static IDigits Before(int numberBase, IDigits value, bool trim)
     {
         var number = value.Copy();
         number[0]--;

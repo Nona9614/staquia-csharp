@@ -6,7 +6,7 @@ internal static class NumberCompare
     /// <summary>Compares two numbers aligned by their index <c>0</c>, missing digits are zeroes.</summary>
     /// <returns><c>-1</c>, <c>0</c> or <c>1</c> when <paramref name="left" /> is smaller, equal or bigger, so leading
     /// zeroes don't count (<c>"!!n"</c> equals <c>"!n"</c>) and neither do trailing fractional zeroes.</returns>
-    internal static int Compare(Digits left, Digits right)
+    internal static int Compare(IDigits left, IDigits right)
     {
         var minUpper = Math.Min(left.Upper, right.Upper);
         var maxLower = Math.Max(left.Lower, right.Lower);

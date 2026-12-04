@@ -4,14 +4,14 @@ namespace Nona.Staquia;
 internal static class NumberShape
 {
     /// <summary>Removes the most significant digit.</summary>
-    internal static void Pop(this Digits number)
+    internal static void Pop(this IDigits number)
     {
         number[number.Upper] = 0;
         number.Upper--;
     }
 
     /// <summary>Removes the zeroes at the left; a number of only zeroes becomes the single digit <c>0</c>.</summary>
-    internal static void Compact(this Digits number)
+    internal static void Compact(this IDigits number)
     {
         var upper = number.Upper;
         var n = number.Upper;
@@ -33,7 +33,7 @@ internal static class NumberShape
     }
 
     /// <summary>Adds <paramref name="size" /> zeroes at the left.</summary>
-    internal static void Expand(this Digits number, int size)
+    internal static void Expand(this IDigits number, int size)
     {
         var upper = number.Upper;
         number.Upper = upper + size;
@@ -46,7 +46,7 @@ internal static class NumberShape
     /// <summary>Shifts the digits from the index <c>0</c> by <paramref name="size" /> and fills the gap with zeroes.</summary>
     /// <remarks>It always shifts from the index <c>0</c> (not from <c>Lower</c>), like JavaScript, Rust and Python, so
     /// the positions stay identical in every language.</remarks>
-    internal static void Extend(this Digits number, int size)
+    internal static void Extend(this IDigits number, int size)
     {
         var upper = number.Upper;
         number.Upper = upper + size;
@@ -62,7 +62,7 @@ internal static class NumberShape
     }
 
     /// <summary>Writes the digits of <paramref name="other" /> at the left of this number.</summary>
-    internal static void Stack(this Digits number, Digits other)
+    internal static void Stack(this IDigits number, IDigits other)
     {
         var upper = number.Upper;
         for (var i = other.Lower; i <= other.Upper; i++)
@@ -77,7 +77,7 @@ internal static class NumberShape
     /// <summary>Removes the <paramref name="size" /> least significant digits, the opposite of <see cref="Extend" />:
     /// the number divided by <c>base ^ size</c>, rounded down. Shrinking every digit leaves the single digit
     /// <c>0</c>.</summary>
-    internal static void Shrink(this Digits number, int size)
+    internal static void Shrink(this IDigits number, int size)
     {
         if (size <= 0)
         {
@@ -99,8 +99,8 @@ internal static class NumberShape
     }
 
     /// <summary>The number of digits between both bounds, <c>0</c> for an empty number (<c>Upper &lt; Lower</c>).</summary>
-    internal static int Length(this Digits number) => Math.Max(number.Upper - number.Lower + 1, 0);
+    internal static int Length(this IDigits number) => Math.Max(number.Upper - number.Lower + 1, 0);
 
     /// <summary>Whether the number is the single digit zero.</summary>
-    internal static bool IsZero(this Digits number) => number.Upper == 0 && number.Lower == 0 && number[0] == 0;
+    internal static bool IsZero(this IDigits number) => number.Upper == 0 && number.Lower == 0 && number[0] == 0;
 }

@@ -34,14 +34,14 @@ public sealed partial class LexicalList<TId, TItem>
             return Result<IReadOnlyList<LexicalItem<TId, TItem>>, LexicalError>.Ok(affected);
         }
 
-        var system = System.System;
-        if (!Forger.Start(system).TryGetValue(out var position, out var startError))
+        var forger = System.Deterministic();
+        if (!forger.Start().TryGetValue(out var position, out var startError))
         {
             return Fail(LexicalError.FromPosition(startError));
         }
 
         // Checked without creating every position at once: a list of millions of items would hold them twice
-        if (Spacer.StackRoom(system, items.Count) is { } room)
+        if (System.StackRoom(items.Count) is { } room)
         {
             return Fail(LexicalError.FromPosition(room));
         }
@@ -51,7 +51,7 @@ public sealed partial class LexicalList<TId, TItem>
             if (k > 0)
             {
                 // Can't fail: StackRoom verified that every next fits
-                position = Forger.Next(system, position).Unwrap();
+                position = forger.Next(position).Unwrap();
             }
 
             var item = items[k];

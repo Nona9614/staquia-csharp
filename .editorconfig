@@ -25,7 +25,12 @@ dotnet_sort_system_directives_first = true
 dotnet_diagnostic.CA1707.severity = none
 # The whole public API lives in one namespace (Nona.Staquia), folders only group the files
 dotnet_diagnostic.IDE0130.severity = none
+# Next, Previous and Select are the names of the API in every language (JavaScript, Rust, Python); they are only
+# keywords in Visual Basic, where they still work with brackets
+dotnet_diagnostic.CA1716.severity = none
 
 [tests/**.cs]
 # Inline arrays in assertions are clearer than static fields in tests
 dotnet_diagnostic.CA1861.severity = none
+# The interface tests type their variables as the interfaces on purpose
+dotnet_diagnostic.CA1859.severity = none

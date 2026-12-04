@@ -19,7 +19,7 @@ public sealed partial class LexicalList<TId, TItem>
         }
 
         // Forges the positions without writing them into the values: nothing must change on failure
-        var system = System.System;
+        var forger = System.Deterministic();
         var originals = new Position?[rows.Count];
         for (var i = 0; i < rows.Count; i++)
         {
@@ -27,7 +27,7 @@ public sealed partial class LexicalList<TId, TItem>
             PositionError? reason = null;
             if (stored.Length > 0)
             {
-                if (Forger.Forge(system, stored).TryGetValue(out var forged, out var forgeError))
+                if (forger.Forge(stored).TryGetValue(out var forged, out var forgeError))
                 {
                     originals[i] = forged;
                     continue;
@@ -47,7 +47,7 @@ public sealed partial class LexicalList<TId, TItem>
         if (untrusted)
         {
             (order, positions) = Spacing.Repaired(originals);
-            if (!Spacing.Fill(system, positions) && Spacing.Respace(system, positions) is { } spaceError)
+            if (!Spacing.Fill(forger, positions) && Spacing.Respace(forger, positions) is { } spaceError)
             {
                 return Fail(LexicalError.FromPosition(spaceError));
             }

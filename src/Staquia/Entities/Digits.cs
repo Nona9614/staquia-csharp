@@ -10,7 +10,7 @@ namespace Nona.Staquia;
 /// array copy. The methods that change its shape (in <see cref="NumberShape" />) keep the exact semantics of the
 /// JavaScript, Rust and Python ones, because the positions must be identical in every language.
 /// </remarks>
-internal sealed class Digits
+internal sealed class Digits : IDigits
 {
     /// <summary>The number of slots, enough for every index the algorithms reach with positions of up to
     /// <see cref="Constants.MaxLength" /> digits (from about <c>-MaxLength - 1</c> to <c>2 * MaxLength + 2</c>).</summary>
@@ -22,13 +22,13 @@ internal sealed class Digits
     private readonly int[] _map = new int[Capacity];
 
     /// <summary>The index of the least significant digit.</summary>
-    internal int Lower { get; set; }
+    public int Lower { get; set; }
 
     /// <summary>The index of the most significant digit.</summary>
-    internal int Upper { get; set; }
+    public int Upper { get; set; }
 
     /// <summary>The digit at an index; a digit outside the capacity reads as <c>0</c>.</summary>
-    internal int this[int index]
+    public int this[int index]
     {
         get
         {
@@ -64,7 +64,7 @@ internal sealed class Digits
     }
 
     /// <summary>A copy with only the digits inside the bounds (JavaScript <c>clone</c>).</summary>
-    internal Digits Copy()
+    public IDigits Copy()
     {
         var number = new Digits { Lower = Lower, Upper = Upper };
         for (var i = Lower; i <= Upper; i++)

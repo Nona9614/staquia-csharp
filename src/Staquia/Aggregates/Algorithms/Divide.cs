@@ -4,7 +4,7 @@ internal static partial class Algorithms
 {
     /// <summary><c>number / divisor</c> of an integer by a positive integer, rounded down and without leading
     /// zeroes.</summary>
-    internal static Digits Divide(int numberBase, Digits number, int divisor)
+    internal static IDigits Divide(int numberBase, IDigits number, int divisor)
     {
         var quotient = new Digits { Upper = number.Upper };
         var remainder = 0L;

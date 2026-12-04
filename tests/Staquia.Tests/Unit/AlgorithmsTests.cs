@@ -5,7 +5,7 @@ namespace Nona.Staquia.Tests.Unit;
 /// <summary>The port of the JavaScript algorithm tests (28), with the names of the Rust tests.</summary>
 public sealed class AlgorithmsTests
 {
-    private static void AssertNumber(Digits result, int lower, int upper, string expected)
+    private static void AssertNumber(IDigits result, int lower, int upper, string expected)
     {
         Assert.Equal((lower, upper, expected), (result.Lower, result.Upper, Text(result)));
     }

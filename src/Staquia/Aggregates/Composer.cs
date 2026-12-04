@@ -4,11 +4,11 @@ namespace Nona.Staquia;
 internal static class Composer
 {
     /// <summary>Every digit of a position as a number.</summary>
-    internal static Digits Raw(Position position) => Digits.FromDigits(position.RawDigits);
+    internal static IDigits Raw(Position position) => Digits.FromDigits(position.RawDigits);
 
     /// <summary>A position as an integer of <paramref name="width" /> digits, rounded down: completed with zeroes when
     /// it is shorter, and without the digits after <paramref name="width" /> when it is longer.</summary>
-    internal static Digits Floor(Position position, int width)
+    internal static IDigits Floor(Position position, int width)
     {
         var length = position.Length;
         var number = Raw(position);
@@ -26,7 +26,7 @@ internal static class Composer
 
     /// <summary>A position as an integer of <paramref name="width" /> digits, rounded up: its <see cref="Floor" />,
     /// plus one when a digit after <paramref name="width" /> is not a zero.</summary>
-    internal static Digits Ceil(int numberBase, Position position, int width)
+    internal static IDigits Ceil(int numberBase, Position position, int width)
     {
         var number = Floor(position, width);
         var length = position.Length;

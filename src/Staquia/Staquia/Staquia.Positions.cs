@@ -3,25 +3,25 @@ namespace Nona.Staquia;
 public sealed partial class Staquia
 {
     /// <summary>The first position of a list: the middle digit repeated in the whole <c>N</c>.</summary>
-    public PositionResult Start() => _forger.Start(System);
+    public PositionResult Start() => _forger.Start();
 
     /// <summary>The position right after another: <c>N + 1</c>, so stacking never makes positions longer.</summary>
-    public PositionResult Next(Position reference) => _forger.Next(System, Required(reference));
+    public PositionResult Next(Position reference) => _forger.Next(Required(reference));
 
     /// <summary>The position right before another: <c>N - 1</c>.</summary>
-    public PositionResult Previous(Position reference) => _forger.Previous(System, Required(reference));
+    public PositionResult Previous(Position reference) => _forger.Previous(Required(reference));
 
     /// <summary>A position between two others, in either order.</summary>
-    public PositionResult Core(Position before, Position after) => _forger.Core(System, Required(before), Required(after));
+    public PositionResult Core(Position before, Position after) => _forger.Core(Required(before), Required(after));
 
     /// <summary>The position of a string, checking that every character is a digit of the system. Check positions
     /// coming from outside (an API, a form, the database) with it; a short string is completed with zeroes.</summary>
-    public PositionResult Forge(string text) => Forger.Forge(System, text ?? throw new ArgumentNullException(nameof(text)));
+    public PositionResult Forge(string text) => _forger.Forge(text ?? throw new ArgumentNullException(nameof(text)));
 
     /// <summary>The position of its digits (<see cref="Position.Digits" />), <c>N</c> followed by <c>Z</c>, the most
     /// significant first.</summary>
     public PositionResult FromDigits(IReadOnlyList<int> digits) =>
-        Forger.FromDigits(System, digits ?? throw new ArgumentNullException(nameof(digits)));
+        _forger.FromDigits(digits ?? throw new ArgumentNullException(nameof(digits)));
 
     /// <summary><paramref name="count" /> positions spread evenly between two others, at most 2 digits longer than
     /// <c>N</c>; <see langword="null" /> if they don't fit. Deterministic.</summary>
@@ -34,12 +34,12 @@ public sealed partial class Staquia
 
     /// <summary>The same system creating its positions without the random digits, for example to space a list again
     /// with the same positions every time. The system itself doesn't change.</summary>
-    public Staquia Deterministic() => _forger == DeterministicForger.Instance ? this : new Staquia(System, DeterministicForger.Instance);
+    public Staquia Deterministic() => IsDeterministic ? this : _deterministic ??= new Staquia(System, deterministic: true);
 
     /// <summary>The same system with its noise turned back on, after <see cref="Deterministic" /> (without noise it is
     /// the same system).</summary>
     public Staquia Noisy() =>
-        System.Noise == Noise.Off || _forger == NoisyForger.Instance ? this : new Staquia(System, NoisyForger.Instance);
+        System.Noise == Noise.Off || !IsDeterministic ? this : new Staquia(System, deterministic: false);
 
     /// <summary>Whether the position is longer than the maximum length of the system.</summary>
     public bool HasOverflow(Position position) => Verifier.HasOverflow(System, Required(position));

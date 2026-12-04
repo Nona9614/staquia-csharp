@@ -11,10 +11,10 @@ internal static class Alphabet
     internal static int[] Codes(string letters) => [.. letters.Select(letter => letter == '!' ? 0 : letter - 96)];
 
     /// <summary>The number written with these letters, the most significant first.</summary>
-    internal static Digits Alpha(string letters) => Digits.FromDigits(Codes(letters));
+    internal static IDigits Alpha(string letters) => Digits.FromDigits(Codes(letters));
 
     /// <summary>The letters of a number from its upper to its lower bound.</summary>
-    internal static string Text(Digits number)
+    internal static string Text(IDigits number)
     {
         var letters = new System.Text.StringBuilder();
         for (var i = number.Upper; i >= number.Lower; i--)
@@ -29,7 +29,7 @@ internal static class Alphabet
     internal static char Letter(int digit) => digit == 0 ? '!' : (char)(digit + 96);
 
     /// <summary>The number with these digits by index, its bounds are the lowest and the highest index.</summary>
-    internal static Digits FromMap(Dictionary<int, int> digits)
+    internal static IDigits FromMap(Dictionary<int, int> digits)
     {
         var number = new Digits();
         foreach (var pair in digits)
@@ -43,7 +43,7 @@ internal static class Alphabet
     }
 
     /// <summary>The digits of a number by index, from its lower to its upper bound.</summary>
-    internal static Dictionary<int, int> ToMap(Digits number)
+    internal static Dictionary<int, int> ToMap(IDigits number)
     {
         var map = new Dictionary<int, int>();
         for (var i = number.Lower; i <= number.Upper; i++)

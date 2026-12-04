@@ -5,7 +5,7 @@ internal static partial class Algorithms
     /// <summary>Aligns both numbers, orders them and moves their common most significant digits apart.</summary>
     /// <returns>Both numbers without their common digits (they are changed in place, pass copies to keep the
     /// originals) and the common digits, the most significant first.</returns>
-    internal static (Digits Smaller, Digits Bigger, Digits Repeated) CompactNumbers(Digits first, Digits second, HalfMode mode)
+    internal static (IDigits Smaller, IDigits Bigger, IDigits Repeated) CompactNumbers(IDigits first, IDigits second, HalfMode mode)
     {
         var diff = first.Upper - second.Upper;
         var (shorter, size) = diff < 0 ? (first, -diff) : (second, diff);

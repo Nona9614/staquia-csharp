@@ -19,7 +19,7 @@ public sealed partial class LexicalList<TId, TItem>
 
         reach = Math.Max(reach, 0);
         List<LexicalItem<TId, TItem>> window;
-        List<Position>? positions;
+        IReadOnlyList<Position>? positions;
         while (true)
         {
             window = Window(item, reach);
@@ -74,19 +74,19 @@ public sealed partial class LexicalList<TId, TItem>
 
     /// <summary><paramref name="count" /> positions between two others, or stacked from the one there is;
     /// <see langword="null" /> if they don't fit.</summary>
-    private List<Position>? PositionsBetween(Position? left, Position? right, int count)
+    private IReadOnlyList<Position>? PositionsBetween(Position? left, Position? right, int count)
     {
-        var system = System.System;
+        var forger = System.Deterministic();
         if (left is not null && right is not null)
         {
-            return Spacer.Spread(system, left, right, count);
+            return System.Spread(left, right, count);
         }
 
         var positions = new List<Position>(count);
         var reference = (left ?? right)!;
         for (var i = 0; i < count; i++)
         {
-            var result = left is not null ? Forger.Next(system, reference) : Forger.Previous(system, reference);
+            var result = left is not null ? forger.Next(reference) : forger.Previous(reference);
             if (!result.TryGetValue(out var position, out _))
             {
                 return null;

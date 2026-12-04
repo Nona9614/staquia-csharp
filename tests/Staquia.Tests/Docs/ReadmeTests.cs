@@ -22,8 +22,24 @@ public sealed class TaskEntity
 
 /// <summary>Every example of the README, compiled and run: they must keep working as written (with
 /// <c>Console.WriteLine</c> replaced by the output they print).</summary>
+/// <summary>The class of the README's interfaces example.</summary>
+public sealed class Ordering(IForger forger)
+{
+    public string? Between(Position before, Position after) =>
+        forger.Core(before, after).TryGetValue(out var position, out _) ? position.ToString() : null;
+}
+
 public sealed class ReadmeTests
 {
+    [Fact(DisplayName = "readme_interfaces")]
+    public void Interfaces()
+    {
+        var system = Staquia.Alphabet(noise: Noise.Off);
+        var ordering = new Ordering(system);
+        var start = system.Start().Unwrap();
+        Assert.Equal("mmmmmn", ordering.Between(start, system.Next(start).Unwrap()));
+    }
+
     [Fact(DisplayName = "readme_quick_start")]
     public void Quick_Start()
     {

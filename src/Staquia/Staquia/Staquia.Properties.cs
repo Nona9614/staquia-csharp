@@ -41,7 +41,7 @@ public sealed partial class Staquia
 
     /// <summary>Whether the system creates its positions without the random digits (no noise, or
     /// <see cref="Deterministic" />).</summary>
-    public bool IsDeterministic => _forger == DeterministicForger.Instance;
+    public bool IsDeterministic { get; }
 
     /// <summary>Whether both systems have the same configuration (characters, lengths, threshold and noise).</summary>
     public bool Equals(Staquia? other) => other is not null && System.Equals(other.System);

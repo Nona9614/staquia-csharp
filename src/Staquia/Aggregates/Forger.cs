@@ -5,11 +5,11 @@ namespace Nona.Staquia;
 internal static class Forger
 {
     /// <summary>The <c>N</c> section of a position as a number.</summary>
-    internal static Digits NOf(Position position) => Digits.FromDigits(position.N);
+    internal static IDigits NOf(Position position) => Digits.FromDigits(position.N);
 
     /// <summary>The position with these digits and measured length: an overflow above <c>lmax</c>, a threshold warning
     /// from <c>lthreshold</c>.</summary>
-    internal static PositionResult Result(NumberSystem system, int length, int[] digits)
+    internal static PositionResult Result(IComplexSystem system, int length, int[] digits)
     {
         if (length > system.LMax)
         {
@@ -24,11 +24,11 @@ internal static class Forger
     }
 
     /// <summary>The error of a position of another system: its digits mean something else.</summary>
-    internal static SystemMismatchError? Verify(NumberSystem system, Position position) =>
+    internal static SystemMismatchError? Verify(IComplexSystem system, Position position) =>
         position.Signature == system.Signature ? null : new SystemMismatchError(position);
 
     /// <summary>The position of a number of the algorithms (JavaScript <c>from</c>).</summary>
-    internal static PositionResult Compose(NumberSystem system, Digits number)
+    internal static PositionResult Compose(IComplexSystem system, IDigits number)
     {
         var length = Math.Max(number.Upper - number.Lower + 1, 0);
         var ln = system.Ln;
@@ -80,7 +80,7 @@ internal static class Forger
     }
 
     /// <summary>The position of its digits, <c>N</c> followed by <c>Z</c>, the most significant first.</summary>
-    internal static PositionResult FromDigits(NumberSystem system, IReadOnlyList<int> values)
+    internal static PositionResult FromDigits(IComplexSystem system, IReadOnlyList<int> values)
     {
         var signature = system.Signature;
         for (var index = 0; index < values.Count; index++)
@@ -102,7 +102,7 @@ internal static class Forger
     }
 
     /// <summary>The position of a string, checking that every character is a digit of the system.</summary>
-    internal static PositionResult Forge(NumberSystem system, string text)
+    internal static PositionResult Forge(IComplexSystem system, string text)
     {
         var signature = system.Signature;
         var ln = signature.Ln;
@@ -122,7 +122,7 @@ internal static class Forger
     }
 
     /// <summary>The first position of a list: the middle digit repeated in the whole <c>N</c>.</summary>
-    internal static PositionResult Start(NumberSystem system)
+    internal static PositionResult Start(IComplexSystem system)
     {
         var signature = system.Signature;
         var middle = signature.Code(signature.Middle()) ?? 0;
@@ -136,7 +136,7 @@ internal static class Forger
     }
 
     /// <summary>The position right after another: <c>N + 1</c>.</summary>
-    internal static PositionResult Next(NumberSystem system, Position reference)
+    internal static PositionResult Next(IComplexSystem system, Position reference)
     {
         if (Verify(system, reference) is { } mismatch)
         {
@@ -144,7 +144,7 @@ internal static class Forger
         }
 
         // N has a fixed size, so its leading zeroes must be kept (no trim)
-        var after = Algorithms.After(system.Base, NOf(reference), false);
+        var after = system.After(NOf(reference), false);
         // A carry beyond the fixed N size means N was already the last value
         return after.Upper >= system.Ln
             ? PositionResult.Err(new SystemOverflowError(reference, reference.Length, system.LMax, Direction.Next))
@@ -152,7 +152,7 @@ internal static class Forger
     }
 
     /// <summary>The position right before another: <c>N - 1</c>.</summary>
-    internal static PositionResult Previous(NumberSystem system, Position reference)
+    internal static PositionResult Previous(IComplexSystem system, Position reference)
     {
         if (Verify(system, reference) is { } mismatch)
         {
@@ -161,11 +161,11 @@ internal static class Forger
 
         return reference.N.All(digit => digit == 0)
             ? PositionResult.Err(new SystemOverflowError(reference, reference.Length, system.LMax, Direction.Previous))
-            : Compose(system, Algorithms.Before(system.Base, NOf(reference), false));
+            : Compose(system, system.Before(NOf(reference), false));
     }
 
     /// <summary>A position between two others, in either order: the room of <c>N</c> first, then <c>Z</c>.</summary>
-    internal static PositionResult Core(NumberSystem system, Position before, Position after)
+    internal static PositionResult Core(IComplexSystem system, Position before, Position after)
     {
         var mismatch = Verify(system, before) ?? Verify(system, after);
         if (mismatch is not null)
@@ -179,10 +179,10 @@ internal static class Forger
         }
 
         // Not enough room in N (a difference below 2): use the Z section
-        var (difference, _) = Algorithms.Substract(system.Base, NOf(before), NOf(after));
+        var (difference, _) = system.Substract(NOf(before), NOf(after));
         var number = difference.Upper == 0 && difference[0] < 2
-            ? Algorithms.Diverge(system.Base, Composer.Raw(before), Composer.Raw(after))
-            : Algorithms.Between(system.Base, NOf(before), NOf(after), true);
+            ? system.Diverge(Composer.Raw(before), Composer.Raw(after))
+            : system.Between(NOf(before), NOf(after), true);
         return Compose(system, number);
     }
 }

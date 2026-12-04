@@ -4,7 +4,7 @@ internal static partial class Algorithms
 {
     /// <summary>Removes the least significant digits of <paramref name="value" /> that are not needed to keep it between
     /// <paramref name="before" /> and <paramref name="after" />.</summary>
-    internal static Digits Clean(Digits value, Digits before, Digits after)
+    internal static IDigits Clean(IDigits value, IDigits before, IDigits after)
     {
         var n = value.Upper;
         var unset = value.Lower - 1;

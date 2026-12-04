@@ -18,7 +18,7 @@ namespace Nona.Staquia;
 /// else
 ///     Console.WriteLine(error.Message);
 /// </code></example>
-public sealed partial class Staquia : IEquatable<Staquia>
+public sealed partial class Staquia : IForger, ISpacer, IOverflowVerifier, IConfigurableNoise<Staquia>, IEquatable<Staquia>
 {
     /// <summary>The longest position of every system, <c>ln + lz</c>: the same limit in every language, so the same
     /// columns fit every library.</summary>
@@ -40,14 +40,18 @@ public sealed partial class Staquia : IEquatable<Staquia>
 
     private readonly IForger _forger;
 
-    private Staquia(NumberSystem system, IForger forger)
+    /// <summary>The deterministic twin of a noisy system, created once (the lists space with it).</summary>
+    private Staquia? _deterministic;
+
+    private Staquia(IComplexSystem system, bool deterministic)
     {
         System = system;
-        _forger = forger;
+        IsDeterministic = deterministic;
+        _forger = deterministic ? new DeterministicForger(system) : new NoisyForger(system);
     }
 
     /// <summary>The number system, with the internals of the library.</summary>
-    internal NumberSystem System { get; }
+    internal IComplexSystem System { get; }
 
     /// <summary>
     /// A system whose digits are the <paramref name="zero" /> and every character from <paramref name="first" /> to
@@ -170,7 +174,7 @@ public sealed partial class Staquia : IEquatable<Staquia>
             return false;
         }
 
-        system = new Staquia(numberSystem, noise == Noise.Off ? DeterministicForger.Instance : NoisyForger.Instance);
+        system = new Staquia(numberSystem, noise == Noise.Off);
         return true;
     }
 }

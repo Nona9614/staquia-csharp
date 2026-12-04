@@ -6,7 +6,7 @@ internal static partial class Algorithms
 {
     /// <summary><c>left + right</c> of two integers. The result keeps the length of the longest one (its leading zeroes
     /// too), and grows one digit only when the sum carries beyond it.</summary>
-    internal static Digits Add(int numberBase, Digits left, Digits right)
+    internal static IDigits Add(int numberBase, IDigits left, IDigits right)
     {
         var total = new Digits();
         var upper = Math.Max(left.Upper, right.Upper);

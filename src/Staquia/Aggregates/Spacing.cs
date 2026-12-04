@@ -34,7 +34,7 @@ internal static class Spacing
     /// <summary>Gives a position to every <see langword="null" /> between the ones that have it, without changing
     /// those; <see langword="false" /> if they don't fit. A run between two positions is filled by halves, so the new
     /// positions stay as short as possible.</summary>
-    internal static bool Fill(NumberSystem system, Position?[] positions)
+    internal static bool Fill(IForger forger, Position?[] positions)
     {
         var i = 0;
         while (i < positions.Length)
@@ -55,8 +55,8 @@ internal static class Spacing
             var left = i > 0 ? positions[i - 1] : null;
             var right = j < positions.Length ? positions[j] : null;
             var filled = left is not null && right is not null
-                ? Bisect(system, positions, i, j, left, right)
-                : Stack(system, positions, i, j, left, right);
+                ? Bisect(forger, positions, i, j, left, right)
+                : Stack(forger, positions, i, j, left, right);
             if (!filled)
             {
                 return false;
@@ -69,9 +69,9 @@ internal static class Spacing
     }
 
     /// <summary>Gives every entry a new position, stacked from <c>Start</c>: the error if they don't fit.</summary>
-    internal static PositionError? Respace(NumberSystem system, Position?[] positions)
+    internal static PositionError? Respace(IForger forger, Position?[] positions)
     {
-        var result = Forger.Start(system);
+        var result = forger.Start();
         for (var i = 0; i < positions.Length; i++)
         {
             if (!result.TryGetValue(out var position, out var error))
@@ -82,14 +82,14 @@ internal static class Spacing
             positions[i] = position;
             if (i + 1 < positions.Length)
             {
-                result = Forger.Next(system, position);
+                result = forger.Next(position);
             }
         }
 
         return null;
     }
 
-    private static bool Bisect(NumberSystem system, Position?[] positions, int start, int end, Position left, Position right)
+    private static bool Bisect(IForger forger, Position?[] positions, int start, int end, Position left, Position right)
     {
         if (start >= end)
         {
@@ -97,25 +97,25 @@ internal static class Spacing
         }
 
         var middle = (start + end) >> 1;
-        if (!Forger.Core(system, left, right).TryGetValue(out var core, out _))
+        if (!forger.Core(left, right).TryGetValue(out var core, out _))
         {
             return false;
         }
 
         positions[middle] = core;
-        return Bisect(system, positions, start, middle, left, core) && Bisect(system, positions, middle + 1, end, core, right);
+        return Bisect(forger, positions, start, middle, left, core) && Bisect(forger, positions, middle + 1, end, core, right);
     }
 
     /// <summary>Fills <c>[start, end)</c> with stacked positions: before <paramref name="right" />, or after
     /// <paramref name="left" /> (from <c>Start</c> without either).</summary>
-    private static bool Stack(NumberSystem system, Position?[] positions, int start, int end, Position? left, Position? right)
+    private static bool Stack(IForger forger, Position?[] positions, int start, int end, Position? left, Position? right)
     {
         if (right is not null)
         {
             var reference = right;
             for (var k = end - 1; k >= start; k--)
             {
-                if (!Forger.Previous(system, reference).TryGetValue(out var previous, out _))
+                if (!forger.Previous(reference).TryGetValue(out var previous, out _))
                 {
                     return false;
                 }
@@ -126,7 +126,7 @@ internal static class Spacing
             return true;
         }
 
-        var result = left is not null ? Forger.Next(system, left) : Forger.Start(system);
+        var result = left is not null ? forger.Next(left) : forger.Start();
         for (var k = start; k < end; k++)
         {
             if (!result.TryGetValue(out var position, out _))
@@ -137,7 +137,7 @@ internal static class Spacing
             positions[k] = position;
             if (k + 1 < end)
             {
-                result = Forger.Next(system, position);
+                result = forger.Next(position);
             }
         }
 

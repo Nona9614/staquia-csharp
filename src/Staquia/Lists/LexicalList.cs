@@ -17,7 +17,7 @@ namespace Nona.Staquia;
 /// list.Load(rows).Expect("rows read ORDER BY position");
 /// if (list.Move(3, after: 1, before: 2).TryGetValue(out var moved, out var error)) Save(moved.Value);
 /// </code></example>
-public sealed partial class LexicalList<TId, TItem> : IReadOnlyList<LexicalItem<TId, TItem>>
+public sealed partial class LexicalList<TId, TItem> : IListReader<TId, TItem>, IListEditor<TId, TItem>, IListSpacer<TId, TItem>
     where TId : notnull
 {
     /// <summary>The items on each side of the repaired one that <see cref="Repair" /> spaces again first.</summary>

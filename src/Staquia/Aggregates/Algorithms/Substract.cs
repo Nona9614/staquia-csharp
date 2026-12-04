@@ -3,7 +3,7 @@ namespace Nona.Staquia;
 internal static partial class Algorithms
 {
     /// <summary><c>left - right</c>, as its magnitude and whether it is negative.</summary>
-    internal static (Digits Difference, bool Negative) Substract(int numberBase, Digits left, Digits right)
+    internal static (IDigits Difference, bool Negative) Substract(int numberBase, IDigits left, IDigits right)
     {
         var result = new Digits();
         left = left.Copy();

@@ -6,7 +6,7 @@ internal static class Jitter
 {
     /// <summary><c>Z</c> followed by the random digits that fit in <c>lz</c> (up to <c>lr</c>). The last random digit
     /// is never the zero, so a position never ends with it.</summary>
-    internal static Digits Pollute(NumberSystem system, Digits z)
+    internal static IDigits Pollute(IComplexSystem system, IDigits z)
     {
         var count = Math.Min(system.Lr, Math.Max(system.Lz - z.Length(), 0));
         var polluted = z.Copy();
@@ -26,7 +26,7 @@ internal static class Jitter
 
     /// <summary>The position with this <c>N</c> and this deterministic <c>Z</c>, polluted. When the random digits don't
     /// fit whole the position is returned inside a <see cref="CollisionRiskError" />.</summary>
-    internal static PositionResult Assemble(NumberSystem system, Digits n, Digits z)
+    internal static PositionResult Assemble(IComplexSystem system, IDigits n, IDigits z)
     {
         var polluted = Pollute(system, z);
         var count = polluted.Length() - z.Length();
@@ -48,7 +48,7 @@ internal static class Jitter
 
     /// <summary>A stacked position (<c>Start</c>, <c>Next</c>, <c>Previous</c>) with its <c>Z</c> replaced by the
     /// random digits. Its <c>N</c> doesn't change, and the zero that ends a stacked position becomes the noise.</summary>
-    internal static PositionResult Stacked(NumberSystem system, PositionResult exact) =>
+    internal static PositionResult Stacked(IComplexSystem system, PositionResult exact) =>
         Usable(exact) is { } position ? Assemble(system, Forger.NOf(position), new Digits { Upper = -1 }) : exact;
 
     /// <summary>A position between two others that ends with the random digits (the noisy <c>Core</c>);
@@ -57,7 +57,7 @@ internal static class Jitter
     /// suffixes are all between both positions: from the ceiling of <c>before</c> to the floor of <c>after</c>
     /// (excluded). <c>U</c> is the middle of that range, so it is never the start of <c>after</c>, and any random digits
     /// after it keep the order of the strings.</remarks>
-    internal static PositionResult? Between(NumberSystem system, Position before, Position after)
+    internal static PositionResult? Between(IComplexSystem system, Position before, Position after)
     {
         var mismatch = Forger.Verify(system, before) ?? Forger.Verify(system, after);
         if (mismatch is not null)
@@ -77,7 +77,7 @@ internal static class Jitter
                 continue;
             }
 
-            var middle = Algorithms.Between(system.Base, first, end, true);
+            var middle = system.Between(first, end, true);
             // Rounded down when the middle is not exact: still before the end
             if (middle.Lower < 0)
             {
@@ -93,7 +93,7 @@ internal static class Jitter
             // N is the first ln digits, the deterministic Z the rest
             var n = middle.Copy();
             n.Shrink(width - ln);
-            Digits z;
+            IDigits z;
             if (width > ln)
             {
                 z = middle.Copy();
@@ -115,7 +115,7 @@ internal static class Jitter
 
     /// <summary>Whether the random digits can't fit whole after this position: its measured length is above
     /// <c>ln + lu</c>. Always <see langword="false" /> without noise (<c>lu = lz</c>).</summary>
-    internal static bool IsCollisionRisk(NumberSystem system, Position position) => position.Measured > system.Ln + system.Lu;
+    internal static bool IsCollisionRisk(IComplexSystem system, Position position) => position.Measured > system.Ln + system.Lu;
 
     /// <summary>The valid position of a result: its value, or the position of a threshold warning.</summary>
     internal static Position? Usable(PositionResult result) =>

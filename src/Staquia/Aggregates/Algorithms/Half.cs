@@ -4,7 +4,7 @@ internal static partial class Algorithms
 {
     /// <summary>The middle of two aligned numbers. It has one fractional digit (index <c>-1</c>) when the half is not
     /// exact, unless <paramref name="roundUp" /> allows rounding it up and there is room for it.</summary>
-    internal static Digits Half(int numberBase, Digits before, Digits after, bool roundUp)
+    internal static IDigits Half(int numberBase, IDigits before, IDigits after, bool roundUp)
     {
         var value = new Digits { Lower = -1, Upper = before.Upper };
         // JavaScript works with halves (x.5), these are doubled to stay integers

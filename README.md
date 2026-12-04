@@ -280,6 +280,22 @@ Console.WriteLine(start.IsOk ? start.Value.Length : 0); // 7: N and two random d
 
 The random digits come from **SplitMix64**, the same generator as the JavaScript, Rust and Python libraries, with one state per thread seeded from the operating system (`RandomNumberGenerator`), so you never need to seed it. `Staquia.NoiseSeed(42)` seeds the current thread and gives the same digits on every run and the same positions as the other languages, for tests. Never give every client the same seed (a constant or the clock), or they all draw the same digits and collide again.
 
+## Interfaces
+
+Like the JavaScript library, the API is split in interfaces, so your code can depend on what it uses and swap the implementation (a fake or a decorator in your tests):
+
+- `Staquia` implements `IForger` (`Start`, `Next`, `Previous`, `Core`, `Forge`, `FromDigits`), `ISpacer` (`Spread`, `StackRoom`), `IOverflowVerifier` (`HasOverflow`, `IsThresholdReached`) and `IConfigurableNoise<Staquia>` (`Deterministic`, `Noisy`, `IsDeterministic`).
+- `LexicalList<TId, TItem>` implements `IListReader` (finding, selecting and reading in order), `IListEditor` (adding, moving and removing) and `IListSpacer` (`Load`, `Sort`, `Rebalance`, `Repair`).
+
+```csharp
+// Depends on IForger only: the system in production, anything that implements it in a test
+public sealed class Ordering(IForger forger)
+{
+    public string? Between(Position before, Position after) =>
+        forger.Core(before, after).TryGetValue(out var position, out _) ? position.ToString() : null;
+}
+```
+
 ## Differences with JavaScript
 
 The logic and the positions are the same; the API follows .NET conventions:

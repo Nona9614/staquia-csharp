@@ -4,11 +4,11 @@ namespace Nona.Staquia;
 internal static class Verifier
 {
     /// <summary>Whether the position is longer than the maximum length of the system.</summary>
-    internal static bool HasOverflow(NumberSystem system, Position position) => position.Measured > system.LMax;
+    internal static bool HasOverflow(INumberSystem system, Position position) => position.Measured > system.LMax;
 
     /// <summary>Whether the position reached the threshold length of the system.</summary>
-    internal static bool IsThresholdReached(NumberSystem system, Position position) => position.Measured >= system.LThreshold;
+    internal static bool IsThresholdReached(INumberSystem system, Position position) => position.Measured >= system.LThreshold;
 
     /// <summary>Whether the position was created by a system with the same signature.</summary>
-    internal static bool Owns(NumberSystem system, Position position) => position.Signature == system.Signature;
+    internal static bool Owns(INumberSystem system, Position position) => position.Signature == system.Signature;
 }

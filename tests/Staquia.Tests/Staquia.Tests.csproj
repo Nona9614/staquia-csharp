@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      net10.0 runs the net10.0 build of the library; net48 runs its netstandard2.0 build, so CI checks both. net48 only
+      runs on Windows (CI): elsewhere run `dotnet test -f net10.0`.
+    -->
+    <TargetFrameworks>net10.0;net48</TargetFrameworks>
+    <OutputType>Exe</OutputType>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>Nona9614.Staquia.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="xunit.v3" Version="4.0.3" />
+    <!-- Builds the net48 tests on any OS (Linux has no .NET Framework reference assemblies) -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Staquia/Staquia.csproj" />
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

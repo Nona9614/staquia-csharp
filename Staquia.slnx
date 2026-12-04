@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Staquia/Staquia.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Staquia.Tests/Staquia.Tests.csproj" />
+  </Folder>
+</Solution>

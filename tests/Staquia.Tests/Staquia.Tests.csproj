@@ -11,6 +11,11 @@
     <RootNamespace>Nona9614.Staquia.Tests</RootNamespace>
   </PropertyGroup>
 
+  <!-- Windows gives a .NET Framework test executable this runtime implicitly: setting it on every OS keeps one lock file -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net48'">
+    <RuntimeIdentifier>win-x86</RuntimeIdentifier>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="xunit.v3" Version="4.0.3" />
     <!-- Builds the net48 tests on any OS (Linux has no .NET Framework reference assemblies) -->

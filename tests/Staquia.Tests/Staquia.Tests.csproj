@@ -25,6 +25,8 @@
   <ItemGroup>
     <ProjectReference Include="../../src/Staquia/Staquia.csproj" />
     <Using Include="Xunit" />
+    <!-- The operations recorded with the JavaScript library, the same files as the Rust and Python tests -->
+    <None Include="Fixtures/*.tsv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

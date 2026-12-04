@@ -7,6 +7,8 @@ Select a version below to view the changelog history:
 
 ## Unreleased
 
+- The package has the Staquia icon, and the README and the API reference show it.
+
 ## V0.1.0
 
 The first version: the same positions as the JavaScript library 0.8.0, the Rust crate 0.3.1 and the Python package 0.1.1.

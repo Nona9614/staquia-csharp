@@ -20,6 +20,8 @@
     <RepositoryUrl>https://github.com/Nona9614/staquia-csharp</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
     <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- The Staquia icon, rendered from the documentation site's SVG (nuget.org only takes PNG or JPEG) -->
+    <PackageIcon>icon.png</PackageIcon>
     <!-- SourceLink (built into the SDK): debuggers step into this repository's sources -->
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <EmbedUntrackedSources>true</EmbedUntrackedSources>
@@ -29,6 +31,7 @@
 
   <ItemGroup>
     <None Include="../../README.md" Pack="true" PackagePath="/" />
+    <None Include="../../assets/icon.png" Pack="true" PackagePath="/" />
     <InternalsVisibleTo Include="Staquia.Tests" />
   </ItemGroup>
 

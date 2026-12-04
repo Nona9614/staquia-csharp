@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 42 42" width="42" height="42" role="img" aria-label="Staquia">
+  <!-- The list: a rounded frame -->
+  <rect x="1" y="1" width="40" height="40" rx="4" fill="#fff" stroke="#099CA1" stroke-width="2"/>
+  <!-- The row being moved: highlighted, between the dashed edges of its slot -->
+  <rect x="2" y="15" width="38" height="12" fill="#AED3D4"/>
+  <path d="M2 14H40M2 28H40" stroke="#099CA1" stroke-width="2" stroke-dasharray="3 2"/>
+  <!-- Moving up or down: one arrow for each movement, up from the top of the row and down from its bottom -->
+  <path d="M20 6 25 11H22V17H18V11H15Z" fill="#147BB0"/>
+  <path d="M20 36 25 31H22V25H18V31H15Z" fill="#147BB0"/>
+</svg>

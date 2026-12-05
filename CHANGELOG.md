@@ -11,6 +11,7 @@ Select a version below to view the changelog history:
 - `list.MoveTo(id, after, before)` takes optional neighbors (`int?`, or a nullable reference id), as they come from a request: it picks `Move`, `MoveAfter` or `MoveBefore`.
 - README: the shared database section and package table, which id `Repair` takes when the move goes to the top.
 - The not-ordered error of `Load` names the two positions as they were received, and tells first to check that the database compares positions byte by byte (Postgres: `COLLATE "C"`): rows read with `ORDER BY position` come out of order with a wrong collation, and `untrusted: true` would hide that. Before, it only suggested `untrusted: true`.
+- README: the retry when two users move into the same gap (roll back, read again, move again); a position never equals a string, compare `ToString()`.
 
 ## V0.2.0
 

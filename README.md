@@ -244,15 +244,29 @@ CREATE TABLE tasks (
 );
 ```
 
-With EF Core, the same column in the model:
+With EF Core, the same column in the model. EF Core can't declare a deferrable constraint, so on PostgreSQL it goes in the migration, `migrationBuilder.Sql("ALTER TABLE tasks ADD CONSTRAINT tasks_position UNIQUE (list_id, position) DEFERRABLE INITIALLY DEFERRED")`, and the other providers get a unique index:
 
 ```csharp
 modelBuilder.Entity<TaskEntity>(task =>
 {
-    task.Property(t => t.Position).HasMaxLength(25).UseCollation("C"); // SQL Server: "Latin1_General_BIN2"
-    task.HasIndex(t => new { t.ListId, t.Position }).IsUnique();
+    var position = task.Property(t => t.Position).HasMaxLength(25);
+    switch (Database.ProviderName)
+    {
+        case "Npgsql.EntityFrameworkCore.PostgreSQL":
+            position.UseCollation("C"); // the constraint is in the migration
+            break;
+        case "Microsoft.EntityFrameworkCore.SqlServer":
+            position.UseCollation("Latin1_General_100_BIN2_UTF8");
+            task.HasIndex(t => new { t.ListId, t.Position }).IsUnique();
+            break;
+        default: // SQLite: BINARY is the default collation
+            task.HasIndex(t => new { t.ListId, t.Position }).IsUnique();
+            break;
+    }
 });
 ```
+
+Only PostgreSQL can defer the unique check to the end of the transaction. SQLite (whose default `BINARY` collation is already right: drop `COLLATE` and `DEFERRABLE`, keep a plain `UNIQUE (list_id, position)`), MySQL and SQL Server check it row by row or statement by statement, so a `Repair` or `Rebalance` saved row by row can fail: a new position may still belong to a row saved a moment later. Save those rows in two steps in the same transaction: first `UPDATE tasks SET position = CONCAT(' ', id) WHERE id IN (...)`, then the new positions.
 
 Read the rows `ORDER BY position` into a list with `Load(rows)`, and save only the rows each operation returns. The [Database chapter](https://nona9614.github.io/staquia/#view=database&lang=csharp) has the collations of every database and how to migrate an integer order column.
 

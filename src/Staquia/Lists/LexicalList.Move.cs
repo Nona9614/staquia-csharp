@@ -15,7 +15,7 @@ public sealed partial class LexicalList<TId, TItem>
     /// the item leaves its place.</summary>
     public Result<LexicalItem<TId, TItem>, LexicalError> MoveBefore(TId id, TId before) => Move(id, false, default!, true, before);
 
-    private Result<LexicalItem<TId, TItem>, LexicalError> Move(TId id, bool hasAfter, TId after, bool hasBefore, TId before)
+    internal Result<LexicalItem<TId, TItem>, LexicalError> Move(TId id, bool hasAfter, TId after, bool hasBefore, TId before)
     {
         if (Find(id) is not { } item)
         {

@@ -13,7 +13,7 @@ Short lexicographic positions for ordered lists: moving an item writes one row.
 
 - Zero dependencies, for `netstandard2.0` (also .NET Framework 4.6.1+) and `net10.0`, with nullable annotations, XML docs and SourceLink.
 - Nothing throws for a failed operation: every one returns a `Result` you check, with the error as a record you can match.
-- The same positions as the JavaScript, Rust and Python libraries, checked with more than 50,000 recorded operations.
+- The same positions in all seven languages, checked with more than 50,000 recorded operations.
 
 Staquia is a configurable, zero dependency, lexicographic **position** algorithm. It solves the reinsertion and sorting problem of long lists: every item stores a short string position, and sorting those strings gives the order of the list.
 
@@ -21,7 +21,19 @@ When an item is moved, only **its own** position changes, the surrounding items 
 
 To have a full detailed explanation you can go to the [documentation site](https://nona9614.github.io/staquia/#view=get-started&lang=csharp) (how positions work, using them in a database, error handling), and every type and member is in the [API reference](https://nona9614.github.io/staquia-csharp/api/Nona.Staquia.html).
 
-This package is the .NET version of the [staquia](https://github.com/Nona9614/staquia-js) JavaScript library (0.8.0), the [Rust crate](https://github.com/Nona9614/staquia-rust) (0.4.0) and the [Python package](https://github.com/Nona9614/staquia-python) (0.1.1). For the same system and operations all of them create **the same positions**, so an ASP.NET server can read and write the positions stored by a JavaScript app. The tests of the repository replay more than 50,000 operations recorded with the JavaScript library and assert the same strings.
+<!-- stq:begin libraries -->
+This package is the C# version of Staquia, which exists in seven languages. For the same system and operations all of them create **the same positions**, so an ASP.NET server can read and write the positions stored by a JavaScript app. The tests of the repository replay more than 50,000 operations recorded with the JavaScript library and assert the same strings.
+
+| Language | Package | Version |
+| -------- | ------- | ------- |
+| JavaScript | [staquia on npm](https://www.npmjs.com/package/staquia) | 0.8.0 |
+| Rust | [staquia on crates.io](https://crates.io/crates/staquia) | 0.4.0 |
+| Python | [staquia on PyPI](https://pypi.org/project/staquia/) | 0.1.1 |
+| C# (this one) | [Staquia on NuGet](https://www.nuget.org/packages/Staquia) | 0.2.0 |
+| Java | [io.github.nona9614:staquia on Maven Central](https://central.sonatype.com/artifact/io.github.nona9614/staquia) | 0.1.0 |
+| Swift | [staquia-swift (Swift Package Manager)](https://github.com/Nona9614/staquia-swift) | 0.1.0 |
+| Go | [github.com/Nona9614/staquia-go](https://pkg.go.dev/github.com/Nona9614/staquia-go) | not tagged yet |
+<!-- stq:end libraries -->
 
 - [Install](#install)
 - [Quick start](#quick-start)
@@ -197,6 +209,7 @@ var position = system.Forge(new string('m', 17)) switch
 | `AddLast(value)` / `AddFirst(value)` | adds at the end / start |
 | `Move(id, after, before)` | moves between two neighbors, only the moved item changes |
 | `MoveAfter(id, after)` / `MoveBefore(id, before)` | moves to the end, after the last item / to the start, before the first one |
+| `MoveTo(id, after?, before?)` | the neighbors from a request, either one `null`: picks `Move`, `MoveAfter` or `MoveBefore` |
 | `Remove(id)` | removes the item and gives its value back |
 | `Load(values)` | loads rows already sorted by position (any `IEnumerable`, like a query), verified and not changed |
 | `Load(values, untrusted: true)` | loads rows and repairs them: sorted, duplicates and invalid positions given new ones |
@@ -229,9 +242,20 @@ if (result.IsErr && result.Error.Kind == LexicalErrorKind.Position
 }
 ```
 
+`Repair` takes any item next to the full gap: the item before it, or the one after it when the move goes to the top and there is no item before it.
+
 ## Storing positions in a database
 
-Store the position in a text column of the preset's `MaxLength` (25), with a binary collation so the database compares it byte by byte, and a unique constraint per list, checked at the end of the transaction:
+<!-- stq:begin database -->
+Store the position in a text column and always read the rows `ORDER BY position`. The database **must compare the positions byte by byte** (a binary collation), otherwise its order won't match the library order: many collations ignore symbols like the `!` zero, or the letter case.
+
+| Database   | Binary collation                                            |
+| ---------- | ----------------------------------------------------------- |
+| PostgreSQL | `COLLATE "C"` or `COLLATE "POSIX"`                          |
+| MySQL      | `utf8mb4_bin`                                               |
+| SQL Server | `Latin1_General_100_BIN2_UTF8` (or any `_BIN2` collation)   |
+| SQLite     | `BINARY` (the default)                                      |
+| MongoDB    | The default string comparison, without a `collation` option |
 
 ```sql
 -- PostgreSQL
@@ -240,9 +264,17 @@ CREATE TABLE tasks (
   list_id  integer NOT NULL,
   title    text NOT NULL,
   position varchar(25) COLLATE "C" NOT NULL,
+  -- One position per list, checked at the end of the transaction
   CONSTRAINT tasks_position UNIQUE (list_id, position) DEFERRABLE INITIALLY DEFERRED
 );
 ```
+
+`varchar(25)` holds every position of the presets. Check the collation once when you create the table: `SELECT collation_name FROM information_schema.columns WHERE table_name = 'tasks' AND column_name = 'position'` must name a binary collation (empty means the database default, which is rarely binary). A wrong collation fails late, at the first position with a `!`: loading the rows returns a `LexicalErrorKind.NotOrdered` error that shows both positions. `untrusted: true` would hide it and rewrite positions on every load, so fix the collation instead.
+
+Only PostgreSQL can defer the unique check to the end of the transaction. SQLite (drop `COLLATE` and `DEFERRABLE`, keep a plain `UNIQUE (list_id, position)`), MySQL and SQL Server check it row by row or statement by statement, so a `Repair` or `Rebalance` saved row by row can fail: a new position may still belong to a row saved a moment later. Save those rows in two steps in the same transaction: first `UPDATE tasks SET position = CONCAT(' ', id) WHERE id IN (...)`, then the new positions.
+
+Read the rows `ORDER BY position` into a list with `Load(rows)`, and save only the rows each operation returns. A new row has no id until the `INSERT`, so take its position first, `list.Tail()` for the end or `list.Head()` for the top, and let the database give the id: `INSERT INTO tasks (list_id, title, position) VALUES (...) RETURNING id`. The [Database chapter](https://nona9614.github.io/staquia/#view=database&lang=csharp) has the tables for SQLite, MySQL and SQL Server, the ORM recipes and how to migrate an integer order column.
+<!-- stq:end database -->
 
 With EF Core, the same column in the model. EF Core can't declare a deferrable constraint, so on PostgreSQL it goes in the migration, `migrationBuilder.Sql("ALTER TABLE tasks ADD CONSTRAINT tasks_position UNIQUE (list_id, position) DEFERRABLE INITIALLY DEFERRED")`, and the other providers get a unique index:
 
@@ -265,10 +297,6 @@ modelBuilder.Entity<TaskEntity>(task =>
     }
 });
 ```
-
-Only PostgreSQL can defer the unique check to the end of the transaction. SQLite (whose default `BINARY` collation is already right: drop `COLLATE` and `DEFERRABLE`, keep a plain `UNIQUE (list_id, position)`), MySQL and SQL Server check it row by row or statement by statement, so a `Repair` or `Rebalance` saved row by row can fail: a new position may still belong to a row saved a moment later. Save those rows in two steps in the same transaction: first `UPDATE tasks SET position = CONCAT(' ', id) WHERE id IN (...)`, then the new positions.
-
-Read the rows `ORDER BY position` into a list with `Load(rows)`, and save only the rows each operation returns. The [Database chapter](https://nona9614.github.io/staquia/#view=database&lang=csharp) has the collations of every database and how to migrate an integer order column.
 
 ## Concurrent edits (noise)
 
@@ -315,7 +343,7 @@ public sealed class Ordering(IForger forger)
 The logic and the positions are the same; the API follows .NET conventions:
 
 - PascalCase and the names of `LinkedList<T>`: `AddLast` / `AddFirst` instead of `push` / `unshift`, `Remove(id)` instead of `delete`, `Find(id)` and `TryGet`, `list[i]` instead of `at`, enumeration and LINQ instead of `toArray()`, `Select(id)` / `Deselect()`.
-- `Move(id, after, before)`, `MoveAfter(id, after)` and `MoveBefore(id, before)` instead of the optional neighbors of `move(id, previous?, next?)`: a move always has a neighbor, checked by the compiler.
+- `Move(id, after, before)`, `MoveAfter(id, after)` and `MoveBefore(id, before)` instead of the optional neighbors of `move(id, previous?, next?)`: a move always has a neighbor, checked by the compiler. `MoveTo(id, after?, before?)` takes them optional, for a request where either may be missing.
 - `LexicalItem.Previous` and `Next` are the neighbor items, like `LinkedListNode<T>`, instead of their ids.
 - `Load(rows, untrusted: true)` instead of `set` and `setUntrusted`; `Sort(comparison)` is stable; `Load`, `Sort`, `Rebalance` and `Repair` return the affected items.
 - `Create` and `FromCharacters` throw a `CreateException` (an `ArgumentException`) for an invalid configuration, like any invalid argument in .NET; `TryCreate` and `TryFromCharacters` return the `CreateError` instead. The presets take named arguments: `Staquia.Ascii(noise: Noise.High)`.

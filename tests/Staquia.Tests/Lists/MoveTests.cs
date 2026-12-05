@@ -1,4 +1,5 @@
 using static Nona.Staquia.Tests.Support.Lists;
+using Named = Nona.Staquia.Tests.Support.Named;
 
 namespace Nona.Staquia.Tests.Lists;
 
@@ -153,5 +154,35 @@ public sealed class MoveTests
         items.Select(1);
         items.MoveAfter(1, 3).Unwrap();
         Assert.Same(items.Last, items.Selected);
+    }
+
+    [Fact(DisplayName = "lexical_list_move_to: Should move with optional neighbors, value-type ids")]
+    public void Move_To_Nullable_Struct()
+    {
+        var items = Create(1, 2, 3, 4);
+        int? none = null;
+        items.MoveTo(4, 1, 2).Unwrap();
+        AssertLinks(items, 1, 4, 2, 3);
+        items.MoveTo(1, 3, none).Unwrap();
+        AssertLinks(items, 4, 2, 3, 1);
+        items.MoveTo(3, none, 4).Unwrap();
+        AssertLinks(items, 3, 4, 2, 1);
+        AssertLexicalError(items.MoveTo(2, none, none), LexicalErrorKind.Position);
+    }
+
+    [Fact(DisplayName = "lexical_list_move_to_reference: Should move with optional neighbors, reference-type ids")]
+    public void Move_To_Nullable_Class()
+    {
+        var items = new LexicalList<string, Named>(SpecSystem());
+        foreach (var id in new[] { "a", "b", "c" })
+        {
+            items.AddLast(new Named(id)).Unwrap();
+        }
+
+        items.MoveTo("a", "c", null).Unwrap();
+        Assert.Equal(["b", "c", "a"], items.Select(item => item.Id));
+        items.MoveTo("a", null, "b").Unwrap();
+        Assert.Equal(["a", "b", "c"], items.Select(item => item.Id));
+        AssertLexicalError(items.MoveTo("a", null, null), LexicalErrorKind.Position);
     }
 }

@@ -2,11 +2,13 @@
 
 Select a version below to view the changelog history:
 
-- [Unreleased](#unreleased)
-- [Staquia 0.2.0](#v020) **Current**
+- [Staquia 0.3.0](#v030) **Current**
+- [Staquia 0.2.0](#v020)
 - [Staquia 0.1.0](#v010)
 
-## Unreleased
+## V0.3.0
+
+The same positions as 0.2.0, the JavaScript library 0.9.0, the Rust crate 0.5.0, the Python package 0.1.2, the Java library 0.2.0, the Swift package 0.2.0 and the Go module 0.1.0.
 
 - `list.MoveTo(id, after, before)` takes optional neighbors (`int?`, or a nullable reference id), as they come from a request: it picks `Move`, `MoveAfter` or `MoveBefore`.
 - README: the shared database section and package table, which id `Repair` takes when the move goes to the top.

@@ -7,7 +7,7 @@ public sealed class PackageTests
     public void Version_Is_The_Package_Version()
     {
         var version = typeof(Constants).Assembly.GetName().Version;
-        Assert.Equal(new System.Version(0, 2, 0, 0), version);
+        Assert.Equal(new System.Version(0, 3, 0, 0), version);
     }
 
     [Fact]

@@ -60,7 +60,7 @@ public sealed partial class LexicalList<TId, TItem>
             {
                 if (!(positions[i - 1]! < positions[i]!))
                 {
-                    return Fail(LexicalError.NotOrdered(i, _id(rows[i - 1]), positions[i - 1]!.ToString(), _id(rows[i]), positions[i]!.ToString()));
+                    return Fail(LexicalError.NotOrdered(i, _id(rows[i - 1]), _position(rows[i - 1])!, _id(rows[i]), _position(rows[i])!));
                 }
             }
         }

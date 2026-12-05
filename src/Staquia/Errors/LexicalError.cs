@@ -90,7 +90,7 @@ public sealed record LexicalError(LexicalErrorKind Kind, string Message, object?
     internal static LexicalError NotOrdered(int index, object previousId, string previous, object id, string position) =>
         new(
             LexicalErrorKind.NotOrdered,
-            $"The positions are not in ascending order (index {index}: id {Show(id)} {Show(position)} is not after id {Show(previousId)} {Show(previous)}). Load them with untrusted: true to sort and repair them.",
+            $"The positions are not in ascending order (index {index}: id {Show(id)} {Show(position)} is not after id {Show(previousId)} {Show(previous)}). Check that the database compares positions byte by byte (Postgres: COLLATE \"C\"); if the rows really are unsorted, load them with untrusted: true to sort and repair them.",
             id);
 
     /// <summary>An id or a string as it reads in C#: strings quoted.</summary>

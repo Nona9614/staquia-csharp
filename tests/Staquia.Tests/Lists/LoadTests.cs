@@ -25,7 +25,10 @@ public sealed class LoadTests
     {
         var items = Create(1, 2);
         var values = new[] { new Value(7, "aaaa"), new Value(8, "cccc"), new Value(9, "bbbb") };
-        AssertLexicalError(items.Load(values), LexicalErrorKind.NotOrdered);
+        var result = items.Load(values);
+        AssertLexicalError(result, LexicalErrorKind.NotOrdered);
+        Assert.Contains("(index 2: id 9 \"bbbb\" is not after id 8 \"cccc\")", result.Error.Message);
+        Assert.Contains("COLLATE \"C\"", result.Error.Message);
         AssertLinks(items, 1, 2);
         Assert.Equal(["aaaa", "cccc", "bbbb"], values.Select(value => value.Position));
     }

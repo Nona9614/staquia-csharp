@@ -2,14 +2,14 @@
 
 Select a version below to view the changelog history:
 
-- [Staquia 0.4.0](#v040) **Not released yet**
-- [Staquia 0.3.0](#v030) **Current**
+- [Staquia 0.4.0](#v040) **Current**
+- [Staquia 0.3.0](#v030)
 - [Staquia 0.2.0](#v020)
 - [Staquia 0.1.0](#v010)
 
 ## V0.4.0
 
-Not released yet. The same positions as 0.3.0.
+The same positions as 0.3.0, the JavaScript library 0.10.0, the Rust crate 0.6.0, the Python package 0.2.0, the Java library 0.3.0, the Swift package 0.2.0 and the Go module 0.1.0.
 
 - `Result<T, TError>` gets the helpers of Rust's `Result`: `Map`, `MapErr`, `AndThen`, `OrElse`, `UnwrapOr`, `UnwrapOrElse`, `IsOkAnd`, `IsErrAnd`, `Inspect` and `InspectErr`, like the JavaScript library 0.10.0. On a `default` result the ones that need its error throw an `InvalidOperationException`, like `Match`.
 

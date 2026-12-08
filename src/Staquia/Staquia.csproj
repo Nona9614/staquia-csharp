@@ -11,7 +11,7 @@
   <!-- The NuGet package -->
   <PropertyGroup>
     <PackageId>Staquia</PackageId>
-    <Version>0.3.0</Version>
+    <Version>0.4.0</Version>
     <Authors>Nona9614</Authors>
     <Description>Short lexicographic positions for ordered lists: moving an item writes one row. Zero dependencies, and the same positions as the JavaScript, Rust and Python libraries.</Description>
     <PackageTags>lexicographic;ordering;sort;position;fractional-indexing;lexorank;drag-and-drop;list</PackageTags>

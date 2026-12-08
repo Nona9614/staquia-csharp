@@ -200,6 +200,24 @@ var position = system.Forge(new string('m', 17)) switch
 
 `PositionError` is the base of the position errors, and its `IsWarning` tells the two that still carry a valid position. When a failure can only be a bug in your code, `Expect("why it can't fail")` returns the value or throws a `StaquiaException` with your message and the error. `Unwrap()` throws without saying why: keep it as a last resort, for scripts and tests.
 
+The helpers of Rust's `Result` run on their own case and pass the other one along, so they need no check first:
+
+| Helper | On an Ok | On an Err |
+| ------ | -------- | --------- |
+| `Map(fn)` | changes the value | passes the error along |
+| `MapErr(fn)` | passes the value along | changes the error, like into one of your app |
+| `AndThen(fn)` | calls the next operation that can fail | passes the error along, `fn` is not called |
+| `OrElse(fn)` | passes the value along | recovers with an operation that can fail |
+| `UnwrapOr(fallback)`, `UnwrapOrElse(fn)` | the value | the fallback, without throwing |
+| `IsOkAnd(fn)`, `IsErrAnd(fn)` | `fn(value)`, `false` | `false`, `fn(error)` |
+| `Inspect(fn)`, `InspectErr(fn)` | calls `fn` with the value | calls `fn` with the error |
+
+```csharp
+var text = system.Next(position).Map(next => next.ToString()).UnwrapOr("");
+var second = system.Start().AndThen(system.Next); // stops at the first error
+if (system.Next(position).IsErrAnd(error => error is SystemOverflowError)) Repair();
+```
+
 ## Lexical list
 
 `LexicalList<TId, TItem>` keeps the order of your values and their positions in sync, as a doubly linked list of items found by their id. Every operation writes the new position into the changed values and returns them: in the usual case only one, the only row to save. When an operation fails, neither the list nor your values change.
@@ -351,7 +369,7 @@ The logic and the positions are the same; the API follows .NET conventions:
 - `Create` and `FromCharacters` throw a `CreateException` (an `ArgumentException`) for an invalid configuration, like any invalid argument in .NET; `TryCreate` and `TryFromCharacters` return the `CreateError` instead. The presets take named arguments: `Staquia.Ascii(noise: Noise.High)`.
 - A system is immutable: `Deterministic()` and `Noisy()` return a system instead of switching the same one.
 - The errors are records: `OverflowError` is `SystemOverflowError` (`OverflowException` is a .NET exception), and `LexicalError.Kind` is an enum (`LexicalErrorKind.NotFound`).
-- `Result` is a struct with `TryGetValue`, `Match`, `Expect` and `Unwrap`; a `default` result is neither Ok nor an error.
+- `Result` is a struct with `TryGetValue`, `Match`, `Expect`, `Unwrap` and the helpers (`Map`, `MapErr`, `AndThen`, `OrElse`, `UnwrapOr`...); a `default` result is neither Ok nor an error, and the helpers that need its error throw.
 - `position.Length` is the length of the stored string (`"mmmmm!"` is 6); JavaScript's `position.length` is the length measured when the position was created, which doesn't count the zeroes that complete it (5). The checks use that measured length in every language.
 
 ## Running the tests

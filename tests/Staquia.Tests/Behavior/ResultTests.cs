@@ -43,7 +43,75 @@ public sealed class ResultTests
         Assert.Contains("never set", Assert.Throws<StaquiaException>(() => result.Expect("why")).Message, StringComparison.Ordinal);
     }
 
-    [Theory(DisplayName = "create_errors: Should reject a configuration with the same messages as the other languages")]
+    private static readonly Result<int, string> Five = Result<int, string>.Ok(5);
+    private static readonly Result<int, string> Failed = Result<int, string>.Err("failed");
+
+    private static TOut Never<TIn, TOut>(TIn _) => throw new InvalidOperationException("called on the wrong case");
+
+    [Fact(DisplayName = "result_map: Map changes the value of an Ok and MapErr the error of an Err, each passes the other case along")]
+    public void Map()
+    {
+        Assert.Equal(Result<string, string>.Ok("50"), Five.Map(v => $"{v * 10}"));
+        Assert.Equal(Result<string, string>.Err("failed"), Failed.Map(Never<int, string>));
+        Assert.Equal(Result<int, int>.Err(6), Failed.MapErr(e => e.Length));
+        Assert.Equal(Result<int, int>.Ok(5), Five.MapErr(Never<string, int>));
+    }
+
+    [Fact(DisplayName = "result_chain: AndThen chains an Ok and stops at an Err, OrElse recovers an Err and keeps an Ok")]
+    public void Chain()
+    {
+        Assert.Equal(6, Five.AndThen(v => Result<int, string>.Ok(v + 1)).Value);
+        Assert.Equal("second", Five.AndThen(_ => Result<int, string>.Err("second")).Error);
+        Assert.Equal("failed", Failed.AndThen(Never<int, Result<int, string>>).Error);
+        Assert.Equal(6, Failed.OrElse(e => Result<int, int>.Ok(e.Length)).Value);
+        Assert.Equal(5, Five.OrElse(Never<string, Result<int, int>>).Value);
+        var system = Staquia.Alphabet(noise: Noise.Off);
+        Assert.Equal("mmmmn!", system.Start().AndThen(system.Next).Map(p => p.ToString()).UnwrapOr(""));
+    }
+
+    [Fact(DisplayName = "result_unwrap_or: UnwrapOr and UnwrapOrElse give the value or the fallback without throwing")]
+    public void Unwrap_Or()
+    {
+        Assert.Equal(5, Five.UnwrapOr(0));
+        Assert.Equal(0, Failed.UnwrapOr(0));
+        Assert.Equal(5, Five.UnwrapOrElse(Never<string, int>));
+        Assert.Equal(6, Failed.UnwrapOrElse(e => e.Length));
+        Assert.Equal(0, default(Result<int, string>).UnwrapOr(0));
+    }
+
+    [Fact(DisplayName = "result_is_and: IsOkAnd and IsErrAnd test their own case only")]
+    public void Is_And()
+    {
+        Assert.True(Five.IsOkAnd(v => v == 5));
+        Assert.False(Five.IsOkAnd(v => v == 6));
+        Assert.False(Failed.IsOkAnd(Never<int, bool>));
+        Assert.True(Failed.IsErrAnd(e => e == "failed"));
+        Assert.False(Five.IsErrAnd(Never<string, bool>));
+        var system = Staquia.Create('!', 'a', 'z', 4, 12, 0.15);
+        Assert.True(system.Next(system.Forge("zzzz").Unwrap()).IsErrAnd(e => e is SystemOverflowError));
+    }
+
+    [Fact(DisplayName = "result_inspect: Inspect and InspectErr read their own case and return the same result")]
+    public void Inspect()
+    {
+        var seen = new List<object>();
+        Assert.Equal(Five, Five.Inspect(v => seen.Add(v)).InspectErr(_ => throw new InvalidOperationException()));
+        Assert.Equal(Failed, Failed.Inspect(_ => throw new InvalidOperationException()).InspectErr(e => seen.Add(e)));
+        Assert.Equal([5, "failed"], seen);
+    }
+
+    [Fact(DisplayName = "result_helpers_default: The helpers that need the error of a default result throw, like Match")]
+    public void Helpers_Default()
+    {
+        var unset = default(Result<int, string>);
+        Assert.Throws<InvalidOperationException>(() => unset.Map(v => v));
+        Assert.Throws<InvalidOperationException>(() => unset.MapErr(e => e));
+        Assert.False(unset.IsOkAnd(_ => true));
+        Assert.False(unset.IsErrAnd(_ => true));
+        Assert.Throws<ArgumentNullException>(() => Five.Map<int>(null!));
+    }
+
+    [Theory(DisplayName = "create_errors:Should reject a configuration with the same messages as the other languages")]
     [InlineData('a', '!', 'z', 5, 15, 0.15, Noise.Off, CreateErrorKind.Order, "The characters must be zero < first <= last (got 'a', '!', 'z').")]
     [InlineData('!', 'a', '\uD800', 5, 15, 0.15, Noise.Off, CreateErrorKind.Character, "The character U+D800 can't be used: use characters up to U+FFFF and leave the surrogates (U+D800 to U+DFFF) out of the range.")]
     [InlineData('!', 'a', '', 5, 15, 0.15, Noise.Off, CreateErrorKind.Character, "The character U+E000 can't be used: use characters up to U+FFFF and leave the surrogates (U+D800 to U+DFFF) out of the range.")]

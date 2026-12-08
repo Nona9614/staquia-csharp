@@ -12,11 +12,16 @@ namespace Nona.Staquia;
 /// handle the error: it tells what failed and how to fix it. <see cref="Expect" /> is the quick path for what can only
 /// fail by a bug (a configuration written by hand). <see cref="Unwrap" /> throws the error without saying why it was
 /// not expected: keep it as a last resort, for scripts and tests.</para>
+/// <para>The helpers of Rust's <c>Result</c> work without checking first: <see cref="Map{TNew}" /> and
+/// <see cref="MapErr{TNewError}" /> change the value or the error, <see cref="AndThen{TNew}" /> chains an operation that
+/// can fail and <see cref="OrElse{TNewError}" /> recovers from an error, <see cref="UnwrapOr" /> and
+/// <see cref="UnwrapOrElse" /> give a fallback instead of throwing, <see cref="IsOkAnd" /> and <see cref="IsErrAnd" />
+/// test a condition, <see cref="Inspect" /> and <see cref="InspectErr" /> read the value or the error.</para>
 /// <para>A <c>default</c> result was never set: it is not Ok, and reading its error throws.</para>
 /// </remarks>
 /// <typeparam name="T">The value of a success.</typeparam>
 /// <typeparam name="TError">The error of a failure.</typeparam>
-public readonly struct Result<T, TError> : IEquatable<Result<T, TError>>
+public readonly partial struct Result<T, TError> : IEquatable<Result<T, TError>>
 {
     private const byte Unset = 0;
     private const byte Success = 1;
